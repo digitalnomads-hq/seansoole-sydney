@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freedom Business Summit | July 21–22, Sydney AUS</title>
+<meta name="description" content="A 2-day in-person event for Australian business owners ready to increase profit, accelerate growth, and create more freedom. Limited to 25 seats.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freedom Business Summit — Sydney, July 21–22">
+<meta property="og:description" content="Two days of live strategy, business breakdowns and practical tools. Limited to 25 Australian business owners.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freedom Business Summit">
+<meta name="twitter:description" content="Freedom Business Summit: The 2-Day In-Person Event For Australian Business Owners Ready To Increase Profit, Accelerate Growth, Build Better Systems And Create More Freedom.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     FREEDOM BUSINESS SUMMIT — standalone landing page
+     Single self-contained file. Paste into:
+       - GoHighLevel  > Add Element > Custom JS/HTML  (full width, 1 column row)
+       - ClickFunnels > Add Element > Custom HTML/JS
+     Everything below is editable. Start with the CONFIG block in
+     the script at the bottom of this file.
+     ============================================================ -->
+
+<style>
+/* ============ 1. DESIGN TOKENS ============ */
+:root{
+  --background:#002835;
+  --surface:#043a4d;
+  --surface-2:#0a4a5e;
+  --foreground:#ffffff;
+  --muted-foreground:#9bb3bd;
+  --border:rgba(255,255,255,.10);
+  --accent:#06ffaa;
+  --accent-glow:#00e99d;
+  --accent-foreground:#002835;
+  --danger:#ff4d4f;
+  --radius:14px;
+  --font-head:"Barlow Condensed","Inter",sans-serif;
+  --font-body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --maxw:1160px;
+}
+
+/* ============ 2. RESET ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.fbs{
+  margin:0;background:var(--background);color:var(--foreground);
+  font-family:var(--font-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.fbs img{max-width:100%;display:block}
+.fbs button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.fbs h1,.fbs h2,.fbs h3,.fbs h4,.fbs p,.fbs ul,.fbs ol,.fbs dl,.fbs dd{margin:0}
+.fbs ul,.fbs ol{padding:0;list-style:none}
+
+/* ============ 3. LAYOUT ============ */
+.fbs section{position:relative;padding:48px 0}
+.fbs section.alt{background:rgba(4,58,77,.4)}
+.fbs .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.fbs .center{text-align:center}
+
+/* ============ 4. TYPE ============ */
+.fbs h1,.fbs h2,.fbs h3,.fbs .head{
+  font-family:var(--font-head);font-weight:700;text-transform:uppercase;
+  letter-spacing:-.025em;line-height:1.08;
+}
+.fbs h1{font-size:clamp(26px,7.2vw,60px)}
+.fbs h2{font-size:clamp(30px,6.4vw,48px)}
+.fbs h3{font-size:clamp(22px,5.4vw,30px)}
+.fbs .accent{color:var(--accent)}
+.fbs .eyebrow{
+  font-family:var(--font-body);font-size:11px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+}
+.fbs .lede{color:var(--muted-foreground);font-size:16px;line-height:1.65}
+.fbs .lede strong,.fbs .body strong{color:#fff;font-weight:700}
+.fbs .body{color:var(--muted-foreground);font-size:15px;line-height:1.7}
+.fbs .sec-head{margin-bottom:32px}
+.fbs .sec-head h2{margin-top:10px}
+
+/* highlighter underline used in the H1 — wraps cleanly across lines */
+.fbs .mark{
+  background-image:linear-gradient(rgba(6,255,170,.8),rgba(6,255,170,.8));
+  background-repeat:no-repeat;
+  background-size:100% .09em;
+  background-position:0 96%;
+  padding-bottom:.05em;
+  -webkit-box-decoration-break:clone;
+          box-decoration-break:clone;
+}
+
+/* Google "G" glyph — used in the rating card and each review card */
+.fbs svg.g{flex:0 0 auto;width:22px;height:22px;display:block}
+
+/* ============ 5. BUTTONS ============ */
+.fbs .cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 32px;border-radius:999px;
+  background:var(--accent);color:var(--accent-foreground);
+  font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 0 0 1px rgba(6,255,170,.5),0 0 40px rgba(6,255,170,.35);
+  transition:transform .18s ease,box-shadow .18s ease;
+  text-decoration:none;
+}
+.fbs .cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(6,255,170,.7),0 0 60px rgba(6,255,170,.5)}
+.fbs .cta:active{transform:translateY(0)}
+.fbs .cta-block{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px}
+.fbs .cta-note{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--muted-foreground);
+}
+.fbs .cta-note::before{
+  content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px rgba(6,255,170,.15);
+}
+
+/* ============ 6. PILL / BADGE ============ */
+.fbs .pill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(6,255,170,.35);background:rgba(6,255,170,.06);
+  font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);
+}
+.fbs .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* ============ 7. HERO ============ */
+.fbs .hero{padding:64px 0 40px;overflow:hidden}
+.fbs .hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(#000 30%,transparent 75%);
+          mask-image:radial-gradient(#000 30%,transparent 75%);
+}
+.fbs .hero-glow{
+  position:absolute;top:-140px;left:50%;width:min(820px,150%);height:520px;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(6,255,170,.30),transparent);
+  filter:blur(120px);
+}
+.fbs .hero .wrap{position:relative}
+.fbs .hero h1{margin-top:22px}
+.fbs .hero .lede{margin:20px auto 0;max-width:620px}
+
+/* video frame */
+.fbs .video-frame{
+  margin:36px auto 0;max-width:760px;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(6,255,170,.35);background:var(--surface-2);
+  box-shadow:0 0 0 1px rgba(6,255,170,.12),0 0 60px rgba(6,255,170,.18);
+}
+.fbs .video-frame .ratio{position:relative;width:100%;padding-top:56.25%}
+.fbs .video-frame .ratio>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ============ 8. GOOGLE RATING CARD ============ */
+.fbs .rating{
+  margin:32px auto 0;max-width:280px;padding:20px 24px;text-align:center;
+  border:1px solid var(--border);border-radius:16px;background:rgba(10,74,94,.45);
+}
+.fbs .rating .t{font-size:20px;font-weight:700;letter-spacing:.02em}
+.fbs .rating .stars{margin:10px 0 8px;font-size:20px;letter-spacing:4px;color:#fbbf24}
+.fbs .rating .sub{font-size:14px;color:var(--muted-foreground)}
+.fbs .rating .sub b{color:#fff}
+.fbs .rating svg.g{margin:10px auto 0}
+
+/* ============ 9. CARDS ============ */
+.fbs .card{
+  position:relative;overflow:hidden;border-radius:18px;
+  border:1px solid var(--border);background:rgba(4,58,77,.55);padding:24px;
+}
+.fbs .card .blob{
+  position:absolute;right:-96px;top:-96px;width:224px;height:224px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(6,255,170,.85),rgba(6,255,170,0));
+  opacity:.55;pointer-events:none;
+}
+.fbs .grid2{display:grid;gap:24px}
+@media(min-width:900px){.fbs .grid2{grid-template-columns:1fr 1fr}}
+
+/* before / after */
+.fbs .ba{display:grid;gap:16px;margin-top:24px}
+@media(min-width:640px){.fbs .ba{grid-template-columns:1fr 1fr}}
+.fbs .ba-box{border-radius:14px;padding:16px;border:1px solid rgba(255,77,79,.30);background:rgba(255,77,79,.04)}
+.fbs .ba-box.good{border-color:rgba(6,255,170,.30);background:rgba(6,255,170,.04)}
+.fbs .ba-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.fbs .ba-ico{
+  display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  border:1px solid rgba(255,77,79,.5);color:var(--danger);font-size:12px;line-height:1;
+}
+.fbs .ba-box.good .ba-ico{border-color:rgba(6,255,170,.5);color:var(--accent)}
+.fbs .ba-label{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--danger)}
+.fbs .ba-box.good .ba-label{color:var(--accent)}
+.fbs .ba dl{display:grid;gap:8px}
+.fbs .ba .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.fbs .ba dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground)}
+.fbs .ba dd{font-size:15px;font-weight:700;text-align:right}
+.fbs .ba-box.good dd{color:var(--accent)}
+.fbs .ba .note{margin-top:12px;font-size:13px;font-style:italic;color:var(--muted-foreground)}
+
+/* video testimonial */
+.fbs .vt{margin-top:24px}
+.fbs .vt .media{width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--border);background:var(--surface-2)}
+.fbs .vt .ratio{position:relative;width:100%;padding-top:56.25%}
+.fbs .vt .ratio>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fbs .vt .meta{margin-top:16px;padding:0 4px}
+.fbs .vt .name-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fbs .vt .name{font-family:var(--font-head);font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.fbs .vt .role{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.fbs .vt .stars{color:var(--accent);font-size:15px;letter-spacing:3px;white-space:nowrap}
+.fbs .vt p{margin-top:12px}
+
+/* ============ 10. PRICING ============ */
+.fbs .price-card{
+  position:relative;max-width:560px;margin:34px auto 0;padding:34px 22px 28px;
+  border-radius:22px;border:1px solid rgba(6,255,170,.35);
+  background:linear-gradient(180deg,rgba(10,74,94,.65),rgba(4,58,77,.45));
+  box-shadow:0 0 60px rgba(6,255,170,.14);
+}
+.fbs .price-tag{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  padding:7px 20px;border-radius:999px;background:var(--accent);color:var(--accent-foreground);
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+}
+.fbs .price-sub{text-align:center;color:var(--muted-foreground);font-size:15px}
+.fbs .price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:18px 0 6px}
+.fbs .price .amt{font-size:clamp(48px,13vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.fbs .price .cur{font-size:18px;color:var(--muted-foreground)}
+.fbs .price-rule{height:1px;background:var(--border);margin:22px 0}
+.fbs .feats{display:grid;gap:14px}
+.fbs .feats li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#dbe8ec}
+.fbs .feats li b{color:#fff}
+.fbs .tick{
+  flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;
+  border-radius:50%;background:rgba(6,255,170,.12);color:var(--accent);font-size:12px;font-weight:700;
+}
+
+/* ============ 11. MARQUEE (reviews + photos) ============ */
+.fbs .marquee{overflow:hidden;position:relative;width:100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.fbs .marquee .track{display:flex;gap:16px;width:max-content;animation:fbs-scroll linear infinite}
+.fbs .marquee.rev .track{animation-direction:reverse}
+.fbs .marquee:hover .track{animation-play-state:paused}
+@keyframes fbs-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.fbs .review{
+  flex:0 0 300px;padding:20px;border-radius:16px;
+  border:1px solid var(--border);background:rgba(4,58,77,.55);
+}
+.fbs .review .top{display:flex;align-items:center;gap:12px}
+.fbs .review .av{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(6,255,170,.3);background:rgba(6,255,170,.08);
+  color:var(--accent);font-weight:700;font-size:15px;
+}
+.fbs .review .who{flex:1;min-width:0}
+.fbs .review .who b{display:block;font-size:15px;font-weight:600}
+.fbs .review .who span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground)}
+.fbs .review .stars{margin:14px 0 10px;color:#fbbf24;letter-spacing:3px;font-size:15px}
+.fbs .review p{font-size:14px;line-height:1.6;color:var(--muted-foreground)}
+
+.fbs .photo{flex:0 0 240px;height:170px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:rgba(4,58,77,.5)}
+.fbs .photo img{width:100%;height:100%;object-fit:cover}
+.fbs .photo-rows{display:grid;gap:16px}
+
+/* ============ 12. FIT LISTS ============ */
+.fbs .fit{display:grid;gap:16px}
+.fbs .fit li{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:16px;border:1px solid var(--border);background:rgba(4,58,77,.5)}
+.fbs .fit .ico{
+  flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(6,255,170,.3);background:rgba(6,255,170,.06);font-size:20px;
+}
+.fbs .fit h3{font-size:18px;letter-spacing:0}
+.fbs .fit p{margin-top:8px}
+
+.fbs .divider{display:flex;align-items:center;gap:14px;margin:56px 0 26px}
+.fbs .divider::before,.fbs .divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.fbs .divider span{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--danger)}
+
+.fbs .nofit{position:relative;display:grid;gap:20px;padding-left:34px}
+.fbs .nofit::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:1px;background:rgba(255,77,79,.3)}
+.fbs .nofit li{position:relative;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:rgba(4,58,77,.5);color:var(--muted-foreground);font-size:15px;line-height:1.5}
+.fbs .nofit li b{color:#fff}
+.fbs .nofit li::before{
+  content:"\2715";position:absolute;left:-34px;top:14px;display:grid;place-items:center;
+  width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,77,79,.55);
+  background:var(--background);color:var(--danger);font-size:13px;
+}
+
+/* ============ 13. CURRICULUM ============ */
+.fbs .pillars{display:grid;gap:20px}
+@media(min-width:900px){.fbs .pillars{grid-template-columns:1fr 1fr}}
+.fbs .pillar{position:relative;overflow:hidden;padding:26px 24px 26px;border-radius:18px;border:1px solid var(--border);background:rgba(4,58,77,.55)}
+.fbs .pillar .blob{position:absolute;right:-40px;top:-40px;width:210px;height:210px;border-radius:50%;background:var(--accent);opacity:.9;
+  -webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+.fbs .pillar .ico{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid rgba(6,255,170,.3);background:rgba(6,255,170,.06);color:var(--accent)}
+.fbs .pillar .n{position:relative;margin-top:22px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.fbs .pillar h3{position:relative;margin-top:6px;font-size:24px}
+.fbs .pillar p{position:relative;margin-top:12px}
+
+/* ============ 14. SIX PILLARS / UNLOCK ============ */
+.fbs .hexwrap{position:relative;max-width:420px;margin:36px auto 0;aspect-ratio:1/.92}
+.fbs .hexwrap svg{width:100%;height:100%;overflow:visible}
+.fbs .hex-node circle{fill:var(--background);stroke:rgba(255,255,255,.18);stroke-width:2;transition:.35s}
+.fbs .hex-node text{fill:var(--muted-foreground);font:700 13px var(--font-body);text-anchor:middle;dominant-baseline:central;transition:.35s}
+.fbs .hex-node.on circle{fill:var(--accent);stroke:var(--accent)}
+.fbs .hex-node.on text{fill:var(--accent-foreground)}
+.fbs .hex-edge{stroke:rgba(255,255,255,.14);stroke-width:1.5;fill:none;transition:.35s}
+.fbs .hex-edge.on{stroke:var(--accent)}
+.fbs .hex-fill{fill:rgba(6,255,170,.10);stroke:none}
+.fbs .hex-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.fbs .hex-center .n{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.fbs .hex-center .t{margin-top:6px;font-size:19px;font-weight:700}
+.fbs .unlock-count{display:block;width:max-content;margin:22px auto 0;padding:7px 16px;border-radius:999px;border:1px solid rgba(6,255,170,.4);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.fbs .unlocks{display:grid;gap:16px;margin-top:26px}
+.fbs .unlock{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:16px;border:1px solid var(--border);background:rgba(4,58,77,.5);transition:.35s}
+.fbs .unlock.on{border-color:var(--accent);box-shadow:0 0 40px rgba(6,255,170,.18)}
+.fbs .unlock .num{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);color:var(--muted-foreground);font-weight:700;font-size:14px;transition:.35s}
+.fbs .unlock.on .num{background:var(--accent);color:var(--accent-foreground)}
+.fbs .unlock h3{font-size:19px}
+.fbs .unlock p{margin-top:8px}
+
+/* ============ 15. ABOUT / STATS ============ */
+.fbs .framed{border-radius:22px;padding:10px;background:rgba(6,255,170,.14);border:1px solid rgba(6,255,170,.25)}
+.fbs .framed img{border-radius:16px;width:100%}
+.fbs .about-body{margin-top:26px;display:grid;gap:16px}
+.fbs .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.fbs .stat{padding:18px 8px;text-align:center;border-radius:14px;border:1px solid var(--border);background:rgba(4,58,77,.5)}
+.fbs .stat b{display:block;font-size:clamp(22px,6vw,30px);font-weight:700;color:var(--accent);line-height:1.1}
+.fbs .stat span{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground)}
+
+/* ============ 16. FAQ ============ */
+.fbs .faq{display:grid;gap:14px;max-width:820px;margin:0 auto}
+.fbs .faq-item{border-radius:16px;border:1px solid var(--border);background:rgba(4,58,77,.55);overflow:hidden}
+.fbs .faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:20px;text-align:left;font-size:17px;font-weight:600;line-height:1.35}
+.fbs .faq-sign{flex:0 0 auto;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(6,255,170,.4);color:var(--accent);font-size:16px;transition:transform .25s}
+.fbs .faq-item.open .faq-sign{transform:rotate(45deg)}
+.fbs .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.fbs .faq-item.open .faq-a{grid-template-rows:1fr}
+.fbs .faq-a>div{overflow:hidden}
+.fbs .faq-a p{padding:0 20px 22px;color:var(--muted-foreground);font-size:15px;line-height:1.7}
+
+/* ============ 17. FOOTER ============ */
+.fbs .foot{padding:34px 0 44px;border-top:1px solid var(--border);text-align:center;color:var(--muted-foreground);font-size:13px}
+
+/* ============ 18. MODAL ============ */
+.fbs-modal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(0,10,14,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:var(--font-body)}
+.fbs-modal.open{display:flex}
+.fbs-modal .box{position:relative;width:100%;max-width:460px;max-height:92vh;overflow:auto;
+  background:#fff;color:#0b1417;border-radius:18px;padding:26px 22px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.fbs-modal .box.wide{max-width:900px;padding:20px}
+.fbs-modal .x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#5b6b70}
+.fbs-modal .x:hover{background:#eef2f3}
+.fbs-modal .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#eef7f4;color:#0b6b52;
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.fbs-modal .pill .dot{width:6px;height:6px;border-radius:50%;background:#06c98a}
+.fbs-modal h2{margin:14px 0 0;font-family:var(--font-head);font-size:30px;font-weight:700;text-transform:uppercase;line-height:1.05;color:#0b1417}
+.fbs-modal h2 em{font-style:normal;color:#0ad493}
+.fbs-modal .when{margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#5b6b70}
+.fbs-modal .intro{margin-top:12px;font-size:14px;line-height:1.6;color:#3c4b50}
+.fbs-modal .intro b{color:#0b1417}
+.fbs-modal label{display:block;margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5b6b70}
+.fbs-modal input,.fbs-modal select{width:100%;margin-top:7px;padding:13px 14px;border:1px solid #d7e0e2;border-radius:10px;font-size:15px;color:#0b1417;background:#fff}
+.fbs-modal input:focus,.fbs-modal select:focus{outline:none;border-color:#06c98a;box-shadow:0 0 0 3px rgba(6,201,138,.15)}
+.fbs-modal .phone{display:flex;gap:8px;margin-top:7px}
+.fbs-modal .phone select{width:118px;margin-top:0}
+.fbs-modal .phone input{margin-top:0;flex:1}
+.fbs-modal .err{margin-top:6px;font-size:12px;color:#d8322f;display:none}
+.fbs-modal .err.on{display:block}
+.fbs-modal .submit{width:100%;margin-top:22px;padding:16px;border-radius:10px;background:#04141a;color:#fff;
+  font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.fbs-modal .submit:hover{background:#0b2630}
+.fbs-modal .submit[disabled]{opacity:.6;cursor:default}
+.fbs-modal .calwrap{width:100%;height:min(76vh,760px);border:0;border-radius:12px;overflow:hidden}
+.fbs-modal .calwrap iframe{width:100%;height:100%;border:0}
+
+/* ============ 19. REVEAL ON SCROLL ============ */
+.fbs .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fbs .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .fbs .reveal{opacity:1;transform:none;transition:none}
+  .fbs .marquee .track{animation:none}
+}
+</style>
+</head>
+
+<body class="fbs">
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="wrap center">
+    <span class="pill reveal"><i class="dot"></i>July 21–22 · Sydney · In-Person</span>
+
+    <h1 class="reveal">Freedom Business Summit: <span class="accent">The 2-Day In-Person Event</span> For Australian Business Owners Ready To <span class="mark">Increase Profit,</span> <span class="mark">Accelerate Growth, Build Better Systems</span> And <span class="mark">Create More Freedom.</span></h1>
+
+    <p class="lede reveal">Two days of <strong>live strategy</strong>, <strong>business breakdowns</strong> and <strong>practical tools</strong> to help you see what needs to change next.</p>
+
+    <div class="cta-block reveal">
+      <button class="cta" data-open>Reserve Your Seat <span>&rarr;</span></button>
+      <span class="cta-note">Limited to 25 business owners.</span>
+    </div>
+
+    <!-- Hero VSL (Vidalytics) -->
+    <div class="video-frame reveal">
+      <div class="ratio"><div id="vidalytics_embed_WhqKXHQzfBfCNtOn" style="width:100%;position:relative;padding-top:56.25%"></div></div>
+    </div>
+
+    <div class="rating reveal" data-rating></div>
+  </div>
+</section>
+
+<!-- ==================== SOCIAL PROOF ==================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Social Proof</p>
+      <h2>Real Businesses. <span class="accent">Real Results.</span></h2>
+    </div>
+
+    <div class="grid2">
+      <!-- Case study 1 -->
+      <article class="card reveal">
+        <span class="blob"></span>
+        <p class="eyebrow">Case Study #01</p>
+        <h3 style="margin-top:8px">Chris &amp; Guy</h3>
+        <p style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground);margin-top:4px">Melbourne</p>
+        <p class="body" style="margin-top:16px">Chris and Guy transformed their Melbourne business from a stressful, owner-dependent company into an $8.3M operation by installing the right leadership structure, systems, and operational framework. Within two years, they dramatically increased revenue, multiplied their personal income, and reclaimed their time without working longer hours.</p>
+        <div class="ba">
+          <div class="ba-box">
+            <div class="ba-head"><span class="ba-ico">&#10005;</span><span class="ba-label">Before</span></div>
+            <dl>
+              <div class="row"><dt>Revenue</dt><dd>$1.2M/year</dd></div>
+              <div class="row"><dt>Working</dt><dd>80+ hrs/week</dd></div>
+              <div class="row"><dt>Owners' Income</dt><dd>$20K/year each</dd></div>
+            </dl>
+            <p class="note">Business depended on them for every decision</p>
+          </div>
+          <div class="ba-box good">
+            <div class="ba-head"><span class="ba-ico">&#10003;</span><span class="ba-label">After</span></div>
+            <dl>
+              <div class="row"><dt>Revenue</dt><dd>$8.3M/year</dd></div>
+              <div class="row"><dt>Working</dt><dd>30–40 hrs/week</dd></div>
+              <div class="row"><dt>Owners' Income</dt><dd>$285K+/year each</dd></div>
+            </dl>
+            <p class="note">Leadership team runs the business independently</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case study 2 -->
+      <article class="card reveal">
+        <span class="blob"></span>
+        <p class="eyebrow">Case Study #02</p>
+        <h3 style="margin-top:8px">James &amp; Tegan</h3>
+        <p style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground);margin-top:4px">Construction</p>
+        <p class="body" style="margin-top:16px">James and Tegan transformed their construction business from an exhausting, low-profit operation into an $8M+ company generating over $1M in annual profit. By implementing the right leadership structure, operational systems, and accountability, they halved their working hours and removed themselves from almost all day-to-day management.</p>
+        <div class="ba">
+          <div class="ba-box">
+            <div class="ba-head"><span class="ba-ico">&#10005;</span><span class="ba-label">Before</span></div>
+            <dl>
+              <div class="row"><dt>Revenue</dt><dd>$3.5M/year</dd></div>
+              <div class="row"><dt>Profit</dt><dd>$16K/year</dd></div>
+              <div class="row"><dt>Working</dt><dd>80+ hrs/week</dd></div>
+            </dl>
+            <p class="note">90% of the business relied on the owners</p>
+          </div>
+          <div class="ba-box good">
+            <div class="ba-head"><span class="ba-ico">&#10003;</span><span class="ba-label">After</span></div>
+            <dl>
+              <div class="row"><dt>Revenue</dt><dd>$8M+/year</dd></div>
+              <div class="row"><dt>Profit</dt><dd>$1M+/year</dd></div>
+              <div class="row"><dt>Working</dt><dd>30–40 hrs/week</dd></div>
+            </dl>
+            <p class="note">Management team runs 90% of day-to-day operations</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Video testimonials -->
+    <div class="grid2" style="margin-top:24px">
+      <article class="card vt reveal" style="padding:20px">
+        <div class="media"><div class="ratio"><wistia-player media-id="ovpd9yydkg" aspect="1.7777777777777777"></wistia-player></div></div>
+        <div class="meta">
+          <div class="name-row"><span class="name">Michelle</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="role">Disability Support Services</p>
+          <p class="body">She runs a disability support services business and came in needing stronger people around her. The workshop helped her understand her team better, spot leadership patterns, and see what needed to change inside the business.</p>
+        </div>
+      </article>
+
+      <article class="card vt reveal" style="padding:20px">
+        <div class="media"><div class="ratio"><wistia-player media-id="v9sxavl197" aspect="1.7777777777777777"></wistia-player></div></div>
+        <div class="meta">
+          <div class="name-row"><span class="name">Brandon</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="role">Hedge Installation Business</p>
+          <p class="body">Brandon joined to identify gaps he hadn't seen in his business. The framework gave him clearer visibility on the real issues behind his sales, funnels and operations, plus practical solutions he could apply immediately.</p>
+        </div>
+      </article>
+
+      <article class="card vt reveal" style="padding:20px">
+        <div class="media"><div class="ratio"><wistia-player media-id="2fc0vkbvod" aspect="1.7777777777777777"></wistia-player></div></div>
+        <div class="meta">
+          <div class="name-row"><span class="name">Maria</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="role">Business Owner</p>
+          <p class="body">Maria gained clearer insight into her finances, team culture and blind spots she hadn't fully addressed. She left with practical next steps and strongly recommends the Freedom Summit for owners who want outside perspective.</p>
+        </div>
+      </article>
+
+      <article class="card vt reveal" style="padding:20px">
+        <div class="media"><div class="ratio"><iframe src="https://player.vimeo.com/video/1179595791?title=0&amp;byline=0&amp;portrait=0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Stuart White testimonial"></iframe></div></div>
+        <div class="meta">
+          <div class="name-row"><span class="name">Stuart White</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="role">Total Access Solutions</p>
+          <p class="body">Started with nothing and working 80+ hour weeks, he quickly hit burnout. With Sean's mentorship, he built the right systems, gained accountability and transformed his business into a sustainable, scalable operation.</p>
+        </div>
+      </article>
+
+      <article class="card vt reveal" style="padding:20px">
+        <div class="media"><div class="ratio"><iframe src="https://player.vimeo.com/video/1179595740?title=0&amp;byline=0&amp;portrait=0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Shaun Crocker &amp; Tracey Morrison testimonial"></iframe></div></div>
+        <div class="meta">
+          <div class="name-row"><span class="name">Shaun Crocker &amp; Tracey Morrison</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="role">Crockers Paint &amp; Wallpaper</p>
+          <p class="body">After years of running multiple busy locations but losing money, they were overwhelmed and close to shutting down. With Sean's guidance, they rebuilt the business from the ground up, implemented strong systems, and turned everything around in just 18 months.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="cta-block reveal">
+      <button class="cta" data-open>Reserve Your Seat <span>&rarr;</span></button>
+      <span class="cta-note">Limited to 25 business owners.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING #1 ==================== -->
+<section data-pricing></section>
+
+<!-- ==================== GOOGLE REVIEWS ==================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Trusted By Australian Business Owners</p>
+      <h2>Over <span class="accent">60+ Verified</span> Google Reviews</h2>
+    </div>
+  </div>
+  <div class="marquee reveal" data-reviews></div>
+</section>
+
+<!-- ==================== RIGHT FIT / NOT FOR YOU ==================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">&#10003; Right Fit</p>
+      <h2>The Summit Is <span class="accent">For You If</span></h2>
+    </div>
+
+    <ul class="fit">
+      <li class="reveal"><span class="ico">&#128176;</span><div><h3>You're doing $500K+ a year</h3><p class="body">But the business still feels too dependent on you — growth depends on you pushing everything forward.</p></div></li>
+      <li class="reveal"><span class="ico">&#9200;</span><div><h3>You're still too involved</h3><p class="body">Sales, delivery, approvals, hiring, pricing or client issues all funnel back through you.</p></div></li>
+      <li class="reveal"><span class="ico">&#128101;</span><div><h3>You've hired staff, but not leaders</h3><p class="body">You don't yet have real leaders who can own outcomes without you chasing.</p></div></li>
+      <li class="reveal"><span class="ico">&#128257;</span><div><h3>Growth runs on referrals</h3><p class="body">Your growth still relies too much on referrals, repeat clients and word of mouth.</p></div></li>
+      <li class="reveal"><span class="ico">&#9889;</span><div><h3>You know more hours isn't the answer</h3><p class="body">The next stage cannot be built by you working more hours or being across every detail.</p></div></li>
+    </ul>
+
+    <div class="divider reveal"><span>&#10005; Not For You</span></div>
+    <h2 class="center reveal" style="margin-bottom:26px">The Freedom Business Summit Is <span style="color:var(--danger)">Not For You If</span></h2>
+
+    <ul class="nofit">
+      <li class="reveal">You haven't reached <b>$500K/year in revenue</b> yet.</li>
+      <li class="reveal">You want growth but <b>won't change pricing, people, structure, sales or delivery</b>.</li>
+      <li class="reveal">You want to <b>protect the current team structure</b> even if it's slowing the business down.</li>
+      <li class="reveal">You're <b>not ready for direct feedback</b>.</li>
+    </ul>
+
+    <div class="cta-block reveal">
+      <button class="cta" data-open>Reserve Your Seat <span>&rarr;</span></button>
+      <span class="cta-note">Limited to 25 business owners.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CURRICULUM ==================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">The Curriculum</p>
+      <h2>What We'll <span class="accent">Actually Work On</span> Over 2 Days</h2>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar reveal">
+        <span class="blob"></span>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
+        <p class="n">Pillar 01</p><h3>Marketing &amp; Lead Flow</h3>
+        <p class="body">Build a clearer path to consistent opportunities instead of relying on referrals, repeat clients or inconsistent campaigns.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="blob"></span>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+        <p class="n">Pillar 02</p><h3>Sales &amp; Revenue</h3>
+        <p class="body">Improve the way leads convert into revenue, without every important deal needing your personal involvement.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="blob"></span>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h5M9.5 14.5h5"/></svg></span>
+        <p class="n">Pillar 03</p><h3>Profit &amp; Margins</h3>
+        <p class="body">Find where money is being lost through pricing, delivery, capacity, costs or weak financial visibility.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="blob"></span>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <p class="n">Pillar 04</p><h3>Team &amp; Leadership</h3>
+        <p class="body">Identify where the business needs stronger ownership, clearer roles and leaders who can drive outcomes without you chasing.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="blob"></span>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
+        <p class="n">Pillar 05</p><h3>Systems &amp; Operations</h3>
+        <p class="body">Tighten the way the business runs so growth creates more control, not more mess.</p>
+      </article>
+    </div>
+
+    <div class="cta-block reveal">
+      <button class="cta" data-open>Reserve Your Seat <span>&rarr;</span></button>
+      <span class="cta-note">Limited to 25 business owners.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING #2 ==================== -->
+<section data-pricing></section>
+
+<!-- ==================== SIX PILLARS / EXPERIENCE ==================== -->
+<section class="alt" id="fbs-experience">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">The Experience</p>
+      <h2>Six Pillars Of The<br><span class="accent">Freedom Business Summit</span></h2>
+      <p class="lede" style="margin-top:14px">Scroll to unlock each pillar &rarr;</p>
+    </div>
+
+    <div class="hexwrap">
+      <svg viewBox="0 0 320 300" aria-hidden="true">
+        <polygon class="hex-fill" points="160,40 265,100 265,220 160,280 55,220 55,100"/>
+        <g id="fbs-hex-edges"></g>
+        <g id="fbs-hex-nodes"></g>
+      </svg>
+      <div class="hex-center">
+        <div class="n" id="fbs-hex-n">Pillar 01</div>
+        <div class="t" id="fbs-hex-t">Live Business Hot Seats</div>
+      </div>
+    </div>
+
+    <span class="unlock-count" id="fbs-unlock-count">1 / 6 Unlocked</span>
+
+    <div class="unlocks" id="fbs-unlocks"></div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT SEAN ==================== -->
+<section>
+  <div class="wrap">
+    <div class="framed reveal">
+      <img data-asset="e3218c74-cfe6-4a34-ba79-b533801faf4e/about-sean.jpg" alt="Sean Soole speaking at Freedom Business Summit" loading="lazy">
+    </div>
+
+    <div class="about-body">
+      <p class="eyebrow reveal">Your Mentor</p>
+      <h2 class="reveal">About <span class="accent">Sean Soole</span></h2>
+      <p class="body reveal">Sean has spent <strong>20+ years</strong> mentoring business owners through the exact stage where growth starts creating more <strong>pressure, complexity and dependency</strong>.</p>
+      <p class="body reveal">Through more than <strong>10,000 hours of direct mentoring</strong>, he has helped owners rebuild the way their business <strong>thinks, sells, leads, operates and grows</strong>.</p>
+      <p class="body reveal">The Freedom Business Summit brings that experience into one room — so you can step back from the business, see the real constraints, and leave with a <strong>clearer plan for what needs to change next</strong>.</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>20+</b><span>Years Mentoring</span></div>
+      <div class="stat"><b>10K+</b><span>Hours 1:1</span></div>
+      <div class="stat"><b>$350M+</b><span>Generated</span></div>
+    </div>
+
+    <div class="cta-block reveal">
+      <button class="cta" data-open>Reserve Your Seat <span>&rarr;</span></button>
+      <span class="cta-note">Limited to 25 business owners.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LIMITED TO 25 ==================== -->
+<section class="alt">
+  <div class="wrap center">
+    <span class="pill reveal"><i class="dot"></i>Strictly Capped</span>
+    <h2 class="reveal" style="margin-top:18px">Limited To <span class="accent">25 Business Owners</span></h2>
+
+    <div class="framed reveal" style="margin-top:26px">
+      <img data-asset="860a8bb2-5cbb-4ee7-a0b7-d0210be84d8a/25-people.jpg" alt="Sean working closely with business owners in a small room" loading="lazy">
+    </div>
+
+    <div style="display:grid;gap:16px;margin-top:26px;text-align:left">
+      <p class="body reveal">This is <strong>not built for a large room</strong> where you sit at the back, take notes, and leave with generic ideas.</p>
+      <p class="body reveal">The room is intentionally kept small so Sean and his team can <strong>work closely</strong> with the business owners who attend.</p>
+      <p class="body reveal">Over two days, you'll be surrounded by owners dealing with <strong>real growth, real pressure, real team issues, and real decisions</strong>.</p>
+      <p class="body reveal"><strong>Only 25 business owners</strong> will be accepted. If you believe this is the right room for your next stage, book a short call to apply for your seat.</p>
+    </div>
+
+    <div class="cta-block reveal">
+      <button class="cta" data-open>Reserve Your Seat <span>&rarr;</span></button>
+      <span class="cta-note">Limited to 25 business owners.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VENUE ==================== -->
+<section>
+  <div class="wrap center">
+    <span class="pill reveal"><i class="dot"></i>Event Location</span>
+    <h2 class="reveal" style="margin-top:18px">Novotel Sydney<br><span class="accent">International Airport</span></h2>
+    <p class="lede reveal" style="margin-top:12px">22 Levey Street, Wolli Creek, Sydney</p>
+
+    <div class="framed reveal" style="margin-top:24px">
+      <img data-asset="793d96c5-09ac-47cc-982f-e0364f162068/novotel-venue.jpg" alt="Novotel Sydney International Airport meeting room" loading="lazy">
+    </div>
+
+    <div style="display:grid;gap:16px;margin-top:24px;text-align:left">
+      <p class="body reveal">The Freedom Business Summit will be held <strong>in-person at Novotel Sydney International Airport</strong>, giving business owners an easy-access location close to Sydney Airport, accommodation, transport and the city.</p>
+      <p class="body reveal">Full event details will be confirmed after your application call.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PHOTOS ==================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Inside The Room</p>
+      <h2>Our Events <span class="accent">In Photos</span></h2>
+    </div>
+  </div>
+  <div class="photo-rows reveal" data-photos></div>
+  <div class="wrap">
+    <div class="cta-block reveal">
+      <button class="cta" data-open>Reserve Your Seat <span>&rarr;</span></button>
+      <span class="cta-note">Limited to 25 business owners.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING #3 ==================== -->
+<section data-pricing></section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Your Questions, <span class="accent">Answered.</span></h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q">What actually happens during the 2 days?<span class="faq-sign">+</span></button>
+        <div class="faq-a"><div><p>It's not an event — it's an in-person workshop. Expect zero motivational talks. Day one: we break down how to identify Keyperson Risk, the 4 Manifestations (Marketing, Sales, Operations, Leadership), and the Freedom Business Model we use to systematically remove owner-dependency. Day two: hands-on. We split into small groups. You work directly with Sean and the team to build your 90-Day Strategic Plan, identify your Profit Multiplier Map, and solve your biggest bottleneck in the Mastermind Breakthrough Session.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">What do I walk away with?<span class="faq-sign">+</span></button>
+        <div class="faq-a"><div><p>Your Freedom Metric Score (a quantified baseline of your owner-dependency), your 90-Day Strategic Plan with 14-day sprints, your Profit Multiplier Map (3–5 hidden profit levers worth $10K–$25K/month), your Mastermind Breakthrough Session, plus a bonus Execution Framework — the accountability system that ensures implementation. Plus a comprehensive packet with frameworks, templates and strategies tailored to your business.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Is this right for my industry?<span class="faq-sign">+</span></button>
+        <div class="faq-a"><div><p>Industries we've recently worked with: Construction, Electrical, Plumbing, HVAC, Retail, Professional Services, Hospitality, Agriculture, Manufacturing, Healthcare, Accounting, Consulting, Marketing Agencies, Legal Practices, Trade Services and Distribution. If you're in one of these, chances are we can help.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">How much are tickets?<span class="faq-sign">+</span></button>
+        <div class="faq-a"><div><p>Tickets are $497 each. This allows us to keep the room quality high, give you access to the proven Freedom Business Model (the same model that has generated $350M+ across 2,500+ Australian businesses over 20 years), and ensure you're ready — this isn't for tire-kickers, it's for owners ready to implement.</p></div></div>
+      </div>
+    </div>
+
+    <div class="cta-block reveal">
+      <button class="cta" data-open>Reserve Your Seat <span>&rarr;</span></button>
+      <span class="cta-note">Limited to 25 business owners.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="foot">
+  <div class="wrap">&copy; <span id="fbs-year">2026</span> Freedom Business Summit · Sydney, Australia</div>
+</footer>
+
+<!-- ==================== APPLICATION MODAL ==================== -->
+<div class="fbs-modal" id="fbs-modal" role="dialog" aria-modal="true" aria-label="Apply for a seat">
+  <!-- STEP 1 : details -->
+  <div class="box" id="fbs-step1">
+    <button class="x" data-close aria-label="Close">&#10005;</button>
+    <span class="pill"><i class="dot"></i>Apply For A Seat</span>
+    <h2>Apply To Attend The <em>Freedom Business Intensive</em></h2>
+    <p class="when">July 21–22 · Sydney · In-Person</p>
+    <p class="intro">This <b>2-day intensive</b> is designed for established business owners who are serious about <b>scaling with structure</b>, increasing profit, and building <b>real leverage</b>. Please note: booking a call does not reserve your event seat, this calendar is only to assess fit and does not reflect event ticket availability.</p>
+
+    <form id="fbs-form" novalidate>
+      <label for="fbs-name">Full Name *</label>
+      <input id="fbs-name" name="fullName" type="text" autocomplete="name" maxlength="255">
+      <p class="err" data-err="fullName">Enter your full name</p>
+
+      <label for="fbs-email">Email *</label>
+      <input id="fbs-email" name="email" type="email" autocomplete="email" maxlength="255">
+      <p class="err" data-err="email">Enter a valid email address</p>
+
+      <label for="fbs-phone">Phone *</label>
+      <div class="phone">
+        <select id="fbs-cc" name="countryCode" aria-label="Country code">
+          <option value="+61" selected>&#127462;&#127482; +61</option>
+          <option value="+64">&#127475;&#127487; +64</option>
+          <option value="+1">&#127482;&#127480; +1</option>
+          <option value="+44">&#127468;&#127463; +44</option>
+          <option value="+353">&#127470;&#127466; +353</option>
+          <option value="+65">&#127480;&#127468; +65</option>
+          <option value="+27">&#127487;&#127462; +27</option>
+          <option value="+971">&#127462;&#127466; +971</option>
+        </select>
+        <input id="fbs-phone" name="phone" type="tel" inputmode="tel" placeholder="4XX XXX XXX" maxlength="40">
+      </div>
+      <p class="err" data-err="phone">Enter your phone number</p>
+
+      <label for="fbs-company">Company Name *</label>
+      <input id="fbs-company" name="company" type="text" autocomplete="organization" maxlength="120">
+      <p class="err" data-err="company">Enter your company name</p>
+
+      <button class="submit" type="submit" id="fbs-submit">Continue To Booking &rarr;</button>
+    </form>
+  </div>
+
+  <!-- STEP 2 : calendar -->
+  <div class="box wide" id="fbs-step2" style="display:none">
+    <button class="x" data-close aria-label="Close">&#10005;</button>
+    <div class="calwrap"><iframe id="fbs-cal" title="Book your call" scrolling="no"></iframe></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG — edit these values and nothing else needs touching
+   ===================================================================== */
+var FBS = {
+  /* GoHighLevel / LeadConnector calendar the form hands off to */
+  BOOKING_URL : "https://links.seansoole.com/widget/booking/PQHGxI8Q8kg3mpa0Dvwq",
+
+  /* OPTIONAL: POST the lead somewhere before showing the calendar.
+     Paste a Make.com / Zapier / GHL inbound webhook URL, or leave "" to skip. */
+  LEAD_WEBHOOK : "",
+
+  /* Meta (Facebook) Pixel — set to "" to disable */
+  META_PIXEL_ID : "290934853569461",
+
+  /* Where the images live. Swap this for your GHL media-library folder
+     after you re-upload the images, and every image below follows. */
+  ASSET_BASE : "https://freedom-business-summit.com/__l5e/assets-v1"
+};
+
+(function () {
+  "use strict";
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  document.getElementById("fbs-year").textContent = new Date().getFullYear();
+
+  /* ---------- Resolve image sources from ASSET_BASE ---------- */
+  $$("img[data-asset]").forEach(function (img) {
+    img.src = FBS.ASSET_BASE + "/" + img.getAttribute("data-asset");
+  });
+
+  /* ---------- Meta Pixel ---------- */
+  if (FBS.META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+    (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', FBS.META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+
+  /* ---------- Video embeds ---------- */
+  function loadScript(src, attrs) {
+    var s = document.createElement("script");
+    s.src = src; s.async = true;
+    if (attrs) Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+    document.head.appendChild(s);
+  }
+  loadScript("https://fast.vidalytics.com/embeds/AmNbvGPZ/WhqKXHQzfBfCNtOn/loader.min.js");
+  loadScript("https://fast.wistia.com/player.js");
+  ["ovpd9yydkg", "v9sxavl197", "2fc0vkbvod"].forEach(function (id) {
+    loadScript("https://fast.wistia.com/embed/" + id + ".js", { type: "module" });
+  });
+
+  /* ---------- Google rating card ---------- */
+  var GOOGLE_G = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/>' +
+    '<path fill="#4285F4" d="M46.9 24.5c0-1.6-.15-3.2-.43-4.7H24v9h12.9c-.56 3-2.24 5.5-4.77 7.2l7.5 5.8c4.4-4 6.9-10 6.9-17.3z"/>' +
+    '<path fill="#FBBC05" d="M10.4 28.7a14.4 14.4 0 0 1 0-9.4l-7.8-6.1a24 24 0 0 0 0 21.6l7.8-6.1z"/>' +
+    '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-3.7-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+
+  var STARS5 = '★★★★★';
+
+  $$("[data-rating]").forEach(function (el) {
+    el.innerHTML =
+      '<div class="t">Excellent</div>' +
+      '<div class="stars">' + STARS5 + '</div>' +
+      '<div class="sub">Based on <b>60 reviews</b></div>' + GOOGLE_G;
+  });
+
+  /* ---------- Pricing block (rendered 3x) ---------- */
+  var FEATURES = [
+    ["Full", "access to both days"],
+    ["Business", "Owners Hot Seats &amp; Live Business Breakdowns"],
+    ["All", "Marketing, Sales, Leadership &amp; Profit Sessions"],
+    ["Frameworks,", "Tools &amp; Implementation Resources"],
+    ["Strategic", "Planning Templates"],
+    ["Direct", "Access to Sean and his Mentors During The Event"],
+    ["Morning", "tea, lunch and afternoon tea included on both days, so the conversations continue between sessions"],
+    ["Private", "Day 1 dinner with Sean and the mentoring team for deeper strategy, connection and discussion"]
+  ];
+
+  $$("[data-pricing]").forEach(function (sec, i) {
+    if (i % 2 === 1) sec.className = "alt";
+    sec.innerHTML =
+      '<div class="wrap">' +
+        '<div class="sec-head center reveal">' +
+          '<p class="eyebrow">Your Investment</p>' +
+          '<h2>One Ticket. <span class="accent">Full Access.</span></h2>' +
+        '</div>' +
+        '<div class="price-card reveal">' +
+          '<span class="price-tag">Standard Pass</span>' +
+          '<p class="price-sub">For business owners who want <strong style="color:#fff">full access</strong> to the 2-day summit</p>' +
+          '<div class="price"><span class="amt">$497</span><span class="cur">AUD</span></div>' +
+          '<div class="price-rule"></div>' +
+          '<ul class="feats">' +
+            FEATURES.map(function (f) {
+              return '<li><span class="tick">✓</span><span><b>' + f[0] + '</b> ' + f[1] + '</span></li>';
+            }).join("") +
+          '</ul>' +
+          '<div class="cta-block">' +
+            '<button class="cta" data-open>Reserve Your Seat <span>→</span></button>' +
+            '<span class="cta-note">Limited to 25 business owners.</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rating reveal" data-rating></div>' +
+      '</div>';
+    var rt = sec.querySelector("[data-rating]");
+    rt.innerHTML = '<div class="t">Excellent</div><div class="stars">' + STARS5 + '</div>' +
+                   '<div class="sub">Based on <b>60 reviews</b></div>' + GOOGLE_G;
+  });
+
+  /* ---------- Google reviews marquee ---------- */
+  var REVIEWS = [
+    ["Daniel White", "Epic content, not only business development but life-changing also!!"],
+    ["Alex", "Sean has a rare combination of integrity and competence. If his gut tells him you are about to make the wrong choice, he will tell you straight — that kind of honesty is hard to find and exactly what you want from someone guiding your business."],
+    ["Sonal Agarwal", "Really enjoyed the 2 days of 'Business Freedom Summit' with Sean and Tim. A very business focussed session and lots of great PRACTICAL take aways. Will recommend Sean and Tim as mentors."],
+    ["Tatiana Hein", "The Inner Circle sessions provide an intentional and practical approach to both personal and professional growth. Every session delivers valuable insights that can be applied immediately."],
+    ["Tomas Runciman", "A leading BD and Culture learning partner for our business. Grow your business, invest in your team!"],
+    ["Jimmy", "Very nice team and valuable insights."],
+    ["Laura Rodriguez Benitez", "I am very grateful to have been part of Sean's workshop. The material and guidance helped me identify important gaps in my business and gave me clarity on the areas I need to improve."],
+    ["LD F", "I'm glad I invested in the opportunity to learn the tools I need to generate more profit and build my business to the point of not needing me anymore. Highly recommend."],
+    ["Maria Thompson", "Sean and his amazing team of mentors have been a great help with my journey as a business owner. Practical tips and tools that are proven and effective."],
+    ["Patrick Van Eybergen", "I have totally changed how I look at my business, and I feel excited about running my business again!!! Thank you."]
+  ];
+
+  var reviewCards = REVIEWS.map(function (r) {
+    return '<article class="review">' +
+      '<div class="top"><span class="av">' + r[0].charAt(0) + '</span>' +
+      '<span class="who"><b>' + r[0] + '</b><span>via Google</span></span>' + GOOGLE_G + '</div>' +
+      '<div class="stars">' + STARS5 + '</div><p>' + r[1] + '</p></article>';
+  }).join("");
+
+  var rev = $("[data-reviews]");
+  if (rev) {
+    rev.innerHTML = '<div class="track">' + reviewCards + reviewCards + '</div>';
+    rev.querySelector(".track").style.animationDuration = "60s";
+  }
+
+  /* ---------- Event photos marquee ---------- */
+  var PHOTOS = [
+    "0e62450c-07d6-40f7-a465-993861487351/event-1.avif",
+    "f8936c42-5a35-487f-add5-7dad18abcfeb/event-2.avif",
+    "e955b765-b42d-4827-acb4-13f9936f02f4/event-3.avif",
+    "d5ecad71-ecb5-49d3-b948-6b88286d225e/event-4.avif",
+    "e11a51ee-f24f-4df5-a746-c0f04be9292c/event-5.avif",
+    "8e453d3d-a530-4332-8c74-f2b6f1edee45/event-6.avif",
+    "a2d0a764-9531-4a7a-9935-067e79d2be1a/event-7.avif"
+  ];
+  function photoRow(list) {
+    var html = list.map(function (p) {
+      return '<figure class="photo"><img src="' + FBS.ASSET_BASE + "/" + p + '" alt="Freedom Business Summit event photo" loading="lazy"></figure>';
+    }).join("");
+    return html + html;
+  }
+  var ph = $("[data-photos]");
+  if (ph) {
+    ph.innerHTML =
+      '<div class="marquee"><div class="track" style="animation-duration:45s">' + photoRow(PHOTOS) + '</div></div>' +
+      '<div class="marquee rev"><div class="track" style="animation-duration:55s">' + photoRow(PHOTOS.slice().reverse()) + '</div></div>';
+  }
+
+  /* ---------- Six pillars: hexagon + scroll unlock ---------- */
+  var UNLOCKS = [
+    ["Live Business Hot Seats", "Real businesses on the stage. Real numbers. Real constraints. Watch Sean and the team diagnose what's actually broken — and what to do about it."],
+    ["Business Diagnostics", "A structured deep-dive into marketing, sales, operations, leadership and financials — so you can see your business from the outside in."],
+    ["Constraint Mapping", "Identify the single bottleneck holding the next stage of growth back, and the order of operations to remove it."],
+    ["Strategic Planning Time", "Protected time to step out of the noise and rebuild your 90-day plan around what actually moves the business."],
+    ["Practical Frameworks", "The same frameworks used inside Sean's mentorship — sales, pricing, leadership, hiring — handed to you to implement immediately."],
+    ["Direct Access To Mentors", "Work shoulder-to-shoulder with Sean and his team during the event. Specific questions, specific answers, tailored to your business."]
+  ];
+
+  var HEX = [[160,40],[265,100],[265,220],[160,280],[55,220],[55,100]];
+  var edgesG = document.getElementById("fbs-hex-edges");
+  var nodesG = document.getElementById("fbs-hex-nodes");
+  if (edgesG && nodesG) {
+    var ns = "http://www.w3.org/2000/svg";
+    HEX.forEach(function (p, i) {
+      var q = HEX[(i + 1) % HEX.length];
+      var ln = document.createElementNS(ns, "line");
+      ln.setAttribute("x1", p[0]); ln.setAttribute("y1", p[1]);
+      ln.setAttribute("x2", q[0]); ln.setAttribute("y2", q[1]);
+      ln.setAttribute("class", "hex-edge"); edgesG.appendChild(ln);
+    });
+    HEX.forEach(function (p, i) {
+      var g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "hex-node");
+      var c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", p[0]); c.setAttribute("cy", p[1]); c.setAttribute("r", 21);
+      var t = document.createElementNS(ns, "text");
+      t.setAttribute("x", p[0]); t.setAttribute("y", p[1]);
+      t.textContent = "0" + (i + 1);
+      g.appendChild(c); g.appendChild(t); nodesG.appendChild(g);
+    });
+  }
+
+  var unlockWrap = document.getElementById("fbs-unlocks");
+  if (unlockWrap) {
+    unlockWrap.innerHTML = UNLOCKS.map(function (u, i) {
+      return '<article class="unlock" data-i="' + i + '">' +
+        '<span class="num">0' + (i + 1) + '</span>' +
+        '<div><h3>' + u[0] + '</h3><p class="body">' + u[1] + '</p></div></article>';
+    }).join("");
+  }
+
+  var expSec = document.getElementById("fbs-experience");
+  var unlocked = 0;
+  function paintUnlock(n) {
+    if (n === unlocked) return;
+    unlocked = n;
+    $$("#fbs-hex-nodes .hex-node").forEach(function (g, i) { g.classList.toggle("on", i < n); });
+    $$("#fbs-hex-edges .hex-edge").forEach(function (l, i) { l.classList.toggle("on", i < n - 1); });
+    $$("#fbs-unlocks .unlock").forEach(function (c, i) { c.classList.toggle("on", i < n); });
+    var idx = Math.max(0, n - 1);
+    document.getElementById("fbs-hex-n").textContent = "Pillar 0" + (idx + 1);
+    document.getElementById("fbs-hex-t").textContent = UNLOCKS[idx][0];
+    document.getElementById("fbs-unlock-count").textContent = n + " / 6 Unlocked";
+  }
+
+  function onScroll() {
+    if (!expSec) return;
+    var r = expSec.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    var progress = (vh - r.top) / (r.height + vh);
+    var n = Math.min(6, Math.max(1, Math.ceil(progress * 7.5)));
+    paintUnlock(n);
+  }
+  paintUnlock(1);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- FAQ accordion ---------- */
+  $$(".faq-q").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      btn.parentElement.classList.toggle("open");
+    });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    var observe = function () { $$(".reveal:not(.in)").forEach(function (el) { io.observe(el); }); };
+    observe();
+    setTimeout(observe, 300);
+  } else {
+    $$(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- Modal ---------- */
+  var modal  = document.getElementById("fbs-modal");
+  var step1  = document.getElementById("fbs-step1");
+  var step2  = document.getElementById("fbs-step2");
+  var form   = document.getElementById("fbs-form");
+  var submit = document.getElementById("fbs-submit");
+
+  function openModal() {
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (window.fbq) window.fbq("track", "Lead");
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    step1.style.display = ""; step2.style.display = "none";
+    document.getElementById("fbs-cal").src = "about:blank";
+  }
+
+  document.addEventListener("click", function (e) {
+    var open = e.target.closest("[data-open]");
+    if (open) { e.preventDefault(); openModal(); return; }
+    if (e.target.closest("[data-close]")) { closeModal(); return; }
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  function showErr(name, on) {
+    var p = $('[data-err="' + name + '"]');
+    if (p) p.classList.toggle("on", !!on);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name    = form.fullName.value.trim();
+    var email   = form.email.value.trim();
+    var phone   = form.phone.value.trim();
+    var company = form.company.value.trim();
+    var cc      = form.countryCode.value;
+
+    var bad = false;
+    if (!name)                                        { showErr("fullName", 1); bad = true; } else showErr("fullName", 0);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showErr("email", 1); bad = true; } else showErr("email", 0);
+    if (phone.replace(/\D/g, "").length < 6)          { showErr("phone", 1); bad = true; } else showErr("phone", 0);
+    if (!company)                                     { showErr("company", 1); bad = true; } else showErr("company", 0);
+    if (bad) return;
+
+    submit.disabled = true;
+    submit.textContent = "One moment...";
+
+    var lead = {
+      fullName: name,
+      email: email,
+      phone: cc + " " + phone,
+      company: company,
+      source: "Freedom Business Summit landing page",
+      pageUrl: location.href
+    };
+
+    var done = function () {
+      var qs = "?first_name=" + encodeURIComponent(name) +
+               "&full_name="  + encodeURIComponent(name) +
+               "&email="      + encodeURIComponent(email) +
+               "&phone="      + encodeURIComponent(cc + phone.replace(/\D/g, "")) +
+               "&company="    + encodeURIComponent(company);
+      document.getElementById("fbs-cal").src = FBS.BOOKING_URL + qs;
+      step1.style.display = "none";
+      step2.style.display = "";
+      submit.disabled = false;
+      submit.textContent = "Continue To Booking →";
+      if (window.fbq) window.fbq("track", "CompleteRegistration");
+    };
+
+    if (FBS.LEAD_WEBHOOK) {
+      fetch(FBS.LEAD_WEBHOOK, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lead)
+      }).then(done).catch(done);
+    } else {
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
+
+
